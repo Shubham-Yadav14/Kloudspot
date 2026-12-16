@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { decodeJwtPayload, validateSameOrigin } from "@/lib/server-auth";
-
-const API_BASE_URL = process.env.API_BASE_URL || "https://hiring-dev.internal.kloudspot.com";
+import { getServerUrl } from "@/lib/server-env";
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,7 +22,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+    const response = await fetch(`${getServerUrl("API_BASE_URL")}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

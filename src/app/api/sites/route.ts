@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getValidSessionToken, unauthorized, validateSameOrigin } from "@/lib/server-auth";
-
-const API_BASE_URL = process.env.API_BASE_URL || "https://hiring-dev.internal.kloudspot.com";
+import { getServerUrl } from "@/lib/server-env";
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,7 +10,7 @@ export async function GET(request: NextRequest) {
     const token = getValidSessionToken(request);
     if (!token) return unauthorized();
 
-    const response = await fetch(`${API_BASE_URL}/api/sites`, {
+    const response = await fetch(`${getServerUrl("API_BASE_URL")}/api/sites`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,

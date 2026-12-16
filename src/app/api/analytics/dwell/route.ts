@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getValidSessionToken, unauthorized, validateSameOrigin } from "@/lib/server-auth";
-
-const API_BASE_URL = process.env.API_BASE_URL || "https://hiring-dev.internal.kloudspot.com";
+import { getServerUrl } from "@/lib/server-env";
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,7 +11,7 @@ export async function POST(request: NextRequest) {
     if (!token) return unauthorized();
 
     const body = await request.json();
-    const response = await fetch(`${API_BASE_URL}/api/analytics/dwell`, {
+    const response = await fetch(`${getServerUrl("API_BASE_URL")}/api/analytics/dwell`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
